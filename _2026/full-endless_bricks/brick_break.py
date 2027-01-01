@@ -8,7 +8,7 @@ from manim_cad_drawing_utils import *
 
 
 #%%
-SceneExtension.render_all_sections = False
+SceneExtension.render_all_sections = True
 
 np.random.seed(0xDEADBEEF)
 
@@ -403,4 +403,4 @@ if __name__ == '__main__':
     
     from helpers.render import dev_render
     
-    dev_render(__file__, BrickBreak)
+    dev_render(__file__, BrickBreak, render_all_sections=SceneExtension.render_all_sections)
