@@ -316,7 +316,7 @@ class SolutionClassic(MovingCameraScene, SceneExtension):
                 .move_to(res_hrm)
                 .set_width(res_hrm.get_width() * 2)
         )
-        self.wait()
+        self.wait(5)
 
         # Подпись для L/2
         bot = res_hrm[0].get_bottom() + 0.15 * DL
@@ -334,7 +334,7 @@ class SolutionClassic(MovingCameraScene, SceneExtension):
         self.play(FadeIn(ptr_grp, shift=0.25*UP))
         self.wait()
         self.play(FadeOut(ptr_grp, shift=0.25*DOWN))
-        self.wait()
+        self.wait(5)
         
         # Выделяем бесконечный предел
         self.play(ShowPassingFlashWithThinningStrokeWidth(

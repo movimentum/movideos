@@ -11,7 +11,7 @@ from movi_ext import *
 
 
 #%%
-SceneExtension.render_all_sections = False
+SceneExtension.render_all_sections = True
 
 np.random.seed(0xDEADBEEF)
 
@@ -88,14 +88,12 @@ class PhysicalLimitation(MovingCameraScene, SceneExtension):
         self.next_section('strengthlimit', skip_animations=SceneExtension.skip(True))
         
         sigma = TexCyr(r'$\sigma = 30$ МПа').next_to(mass, DOWN, buff=MED_LARGE_BUFF)
-        self.play(Write(sigma))
-        self.wait()
 
         h, w = 1, 3
         brick = Rectangle(height=h, width=w, color=BLUE, fill_opacity=0.5, fill_color=RED)
         brick.shift(5 * DOWN)
-        self.play(DrawBorderThenFill(brick))
-        self.wait()
+        self.play(Write(sigma), DrawBorderThenFill(brick))
+        self.wait(0.5)
         
         n = 8
         stack = [brick.copy().set_opacity(0.5).set_fill(opacity=0) for _ in range(n)]
@@ -108,7 +106,7 @@ class PhysicalLimitation(MovingCameraScene, SceneExtension):
             *[FadeIn(b, shift=-ds) for b,ds in zip(stack,shifts)],
             lag_ratio=0.1
         ))
-        self.wait()
+        self.wait(0.5)
  
         # Визуализируем нагрузку
         load = DistributedLoad(
@@ -118,7 +116,7 @@ class PhysicalLimitation(MovingCameraScene, SceneExtension):
         )
         load.reconstruct_sin_wave()
         
-        def move_stack_and_load_randomly(ampl=w*0.7, phase=None, wait_time=1):
+        def move_stack_and_load_randomly(ampl=w*0.7, phase=None, wait_time=0.5):
             """ Смещает кирпичи в стопке случайным образом и двигает нагрузку """
             for b in stack:
                 b.target = b.copy().align_to(brick, LEFT)
@@ -150,6 +148,8 @@ class PhysicalLimitation(MovingCameraScene, SceneExtension):
         move_stack_and_load_randomly()
         move_stack_and_load_randomly()
         move_stack_and_load_randomly(phase=PI/2)
+        
+        self.wait()
 
         # Делаем ровную стопку и равномерную нагрузку
         ds = 4 * UP
@@ -236,10 +236,8 @@ class PhysicalLimitation(MovingCameraScene, SceneExtension):
         
         self.play(
             FadeIn(stack_br, shift=LEFT),
-            Succession(
-                eq_N_bricks.animate.scale(1/1.2),
-                Rotate(eq_N_bricks, PI/2, about_point=rotation_center)
-            )
+            eq_N_bricks.animate.scale(1/1.2),
+            Rotate(eq_N_bricks, PI/2, about_point=rotation_center)
         )
         self.wait()
         
@@ -446,7 +444,7 @@ class PhysicalLimitation(MovingCameraScene, SceneExtension):
             FadeIn(eq_N_bricks_2[-1], shift=DOWN),
             lag_ratio=0.2
         ))
-        self.wait()
+        self.wait(0.5)
         
         self.play(
             ShowPassingFlashWithThinningStrokeWidth(
@@ -459,7 +457,7 @@ class PhysicalLimitation(MovingCameraScene, SceneExtension):
         self.wait()
         
         self.play(FadeOut(eq_N_new[:2], scale=0.5))
-        self.wait()
+        # self.wait()
         
         # Обновляем результаты расчёта высоты и смещения
         eq_height_3 = TexCyr(r'$H \approx 17$ м').set_color(GOLD)
@@ -590,6 +588,6 @@ if __name__ == '__main__':
     
     from helpers.render import dev_render
     
-    dev_render(__file__, PhysicalLimitation)
+    dev_render(__file__, PhysicalLimitation, render_all_sections=SceneExtension.render_all_sections)
 
         

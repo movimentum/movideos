@@ -32,7 +32,7 @@ class Conclusion(BrickBreak):
         brick = self.make_brick().shift(IN*2)
         
         # Кирпичи сверху (n штук), сдвинутые случайным образом
-        n = 5
+        n = 4
         stack = [
             brick.copy()
             .set_color(BLUE)
@@ -46,10 +46,9 @@ class Conclusion(BrickBreak):
         align(stack[0], brick, n)
         [align(stack[i], stack[i-1], n-i) for i in range(1,n)]
         
-        self.play(Succession(
-            Create(brick),
-            LaggedStart(*[FadeIn(s, shift=2*IN) for s in stack], lag_ratio=0.5)
-        ))
+        self.play(
+            LaggedStart(Write(brick), *[FadeIn(s, shift=2*IN) for s in stack], lag_ratio=0.1)
+        )
         self.wait()
         
         # Убираем нижний кирпич из стопки, и стопка падает, но отскакивает
@@ -94,8 +93,8 @@ class Conclusion(BrickBreak):
         
         # Вот здесь анимируем исключение кирпичей
         remove_bottom_and_back(1)
-        remove_bottom_and_back(3)
-        winners = remove_bottom_and_back(4, success=True)
+        remove_bottom_and_back(2)
+        winners = remove_bottom_and_back(3, success=True)
         
         # Выделяем пятый кирпич как первый выступивший за край нижнего кирпича
         winner_top_face = winners[0][1]
@@ -122,14 +121,14 @@ class Conclusion(BrickBreak):
             *[FadeOut(s, shift=np.random.choice((-1,1))*RIGHT) for s in stack],
             lag_ratio=0.2            
         ))
-        self.wait()
+        # self.wait(0.5)
         
         grp = VGroup(brick, *[winners])
         
         self.play(grp.animate.scale(1.2).move_to(ORIGIN))
         self.wait()
-        self.play(grp.animate(run_time=2).scale(0.9))
-        self.wait()
+        # self.play(grp.animate(run_time=2).scale(0.9))
+        # self.wait()
         self.play(grp.animate(rate_func=rate_functions.ease_out_bounce, run_time=2).scale(0.7))
         self.wait()
         self.play(FadeOut(grp, scale=0.2))

@@ -136,7 +136,7 @@ class Introduction(MovingCameraScene, SceneExtension):
         
         # То самое место, где стопка двигается
         for _ in range(4):
-            stack.animate_bricks_random_shift_right(scene=self)
+            stack.animate_bricks_random_shift_right(scene=self, wait=0.5)
         
         
         # Готовим вопрос о наибольшем свесе
@@ -165,7 +165,7 @@ class Introduction(MovingCameraScene, SceneExtension):
             *[GrowFromCenter(q_mark) for q_mark in q_marks],
             lag_ratio=0.05
         ))
-        self.wait()
+        self.wait(duration=7)
         
         
         # Завершаем введение
@@ -353,7 +353,7 @@ class BrickWall(VMobject):
         return None
 
     
-    def animate_bricks_random_shift_right(self, max_displacement=0.8, scene=None):
+    def animate_bricks_random_shift_right(self, max_displacement=0.8, scene=None, wait=0.5):
         """ Возвращает столбец из кирпичей """
         if scene == None:
             return
@@ -370,6 +370,7 @@ class BrickWall(VMobject):
             animations.append(ani)
         
         scene.play(*animations)
+        scene.wait(wait)
             
             
 #%% Тестовый рендер
