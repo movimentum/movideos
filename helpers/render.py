@@ -4,12 +4,13 @@ from os.path import dirname
 from manim import tempconfig
 
 from .config import update_config_for_dev, update_config_for_scene
+from .scene_extension import SceneExtension
 
 
 #%%
 def render(scene_class, render_all_sections, preview):
     
-    scene_class.render_all_sections = render_all_sections
+    SceneExtension.render_all_sections = render_all_sections
     
     with tempconfig({"preview": preview}):    
         
